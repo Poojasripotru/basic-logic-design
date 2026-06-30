@@ -1,0 +1,65 @@
+COMPANY:CODTECH IT SOLUTIONS
+
+NAME:POTRU POOJA SRI
+
+INTERN ID:CITS4034
+
+DOMAIN:VLSI
+
+DURATION:6 WEEKS
+module basic_logic_gates(
+    input A,
+    input B,
+    output AND_OUT,
+    output OR_OUT,
+    output NOT_A,
+    output NAND_OUT,
+    output NOR_OUT,
+    output XOR_OUT,
+    output XNOR_OUT
+);
+
+assign AND_OUT  = A & B;
+assign OR_OUT   = A | B;
+assign NOT_A    = ~A;
+assign NAND_OUT = ~(A & B);
+assign NOR_OUT  = ~(A | B);
+assign XOR_OUT  = A ^ B;
+assign XNOR_OUT = ~(A ^ B);
+
+endmodule
+
+
+// Testbench
+module tb_basic_logic_gates;
+
+reg A, B;
+wire AND_OUT, OR_OUT, NOT_A, NAND_OUT, NOR_OUT, XOR_OUT, XNOR_OUT;
+
+basic_logic_gates uut (
+    .A(A),
+    .B(B),
+    .AND_OUT(AND_OUT),
+    .OR_OUT(OR_OUT),
+    .NOT_A(NOT_A),
+    .NAND_OUT(NAND_OUT),
+    .NOR_OUT(NOR_OUT),
+    .XOR_OUT(XOR_OUT),
+    .XNOR_OUT(XNOR_OUT)
+);
+
+initial begin
+    $display("A B | AND OR NOT NAND NOR XOR XNOR");
+    $monitor("%b %b |  %b   %b   %b    %b    %b   %b    %b",
+             A, B, AND_OUT, OR_OUT, NOT_A,
+             NAND_OUT, NOR_OUT, XOR_OUT, XNOR_OUT);
+
+    A = 0; B = 0; #10;
+    A = 0; B = 1; #10;
+    A = 1; B = 0; #10;
+    A = 1; B = 1; #10;
+
+    $finish;
+end
+
+endmodule
